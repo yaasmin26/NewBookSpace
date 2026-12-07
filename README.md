@@ -1,33 +1,5 @@
 # BookSpace — Library Management System (Laravel REST API)
 
-**BookSpace** adalah aplikasi backend REST API untuk pengelolaan perpustakaan berbasis **Laravel 12**, **MySQL**, dan **JSON Web Token (JWT) Authentication**.
-
-Dokumentasi teknis lengkap untuk modul Database & JWT Authentication tersedia di:
-- [`docs/DATABASE_DAN_JWT_AUTH.md`](docs/DATABASE_DAN_JWT_AUTH.md)
-- Koleksi Postman: [`postman/BookSpace-JWT-Auth.postman_collection.json`](postman/BookSpace-JWT-Auth.postman_collection.json)
-
----
-
-## Teknologi yang Digunakan
-
-- **Framework:** Laravel 12 (`^12.0`)
-- **Bahasa:** PHP `8.2.12`
-- **Database:** MySQL (`bookspace_laravel`)
-- **Authentication:** JWT (`php-open-source-saver/jwt-auth` `^2.8`)
-- **Testing:** PHPUnit + Postman Collection v2.1
-
----
-
-## Pembagian Fitur & Penerapan Topik
-
-| Anggota | Fokus Modul | Penerapan Topik |
-|---|---|---|
-| **Anggota 1 (Yaasmin Ramadhani)** | Database & Authentication JWT | Migration & Relasi Database, Seeder, JWT Auth (`register`, `login`, `profile`, `logout`, `refresh`), Middleware `auth:api`, Role Authorization (`admin` & `user` via `EnsureRole` & Laravel `Gate`), CLI pembuatan admin aman (`bookspace:create-admin`) |
-| **Anggota 2** | Manajemen Buku, Kategori, Anggota | CRUD REST API & File Upload / File Storage (`cover_image` buku) *(dalam pengembangan)* |
-| **Anggota 3** | Sirkulasi Peminjaman & Pengembalian | Transaksi peminjaman, pengembalian buku, dan update stok otomatis *(dalam pengembangan)* |
-
----
-
 ## Struktur Database & Relasi
 
 Skema database dibuat menggunakan Laravel Migration di `database/migrations/`:
