@@ -183,3 +183,38 @@ Dokumentasi API lengkap untuk modul **CRUD Buku, Kategori, Anggota & Laravel Sto
 
 ### 10. Automated Test Lengkap (PHPUnit: Auth, Role, CRUD & Storage)
 ![PHPUnit Test Pass 21 Tests](docs/screenshots/26-artisan-test-all.jpg)
+
+
+---
+
+## Penerapan Topik Utama (Anggota 3 — Dashboard, Peminjaman, Pengembalian & Dokumentasi)
+
+### 1. Dashboard (`DashboardController`)
+- **`GET /api/dashboard`** (dilindungi `auth:api` + `role:user,admin`):
+  - **Admin**: menampilkan statistik global (`total_books`, `total_categories`, `total_members`, `total_loans`, `active_loans`, `returned_loans`, `overdue_loans`) dan 5 data peminjaman terbaru (`recent_loans`).
+  - **User**: menampilkan statistik katalog (`total_books`, `total_categories`), statistik peminjaman milik user (`my_total_loans`, `my_active_loans`, `my_returned_loans`, `my_overdue_loans`), dan 5 riwayat peminjaman terbaru milik user tersebut.
+
+### 2. Peminjaman & Pengembalian Buku (`LoanController` & `LoanService`)
+- **`GET /api/loans`**: Admin melihat seluruh peminjaman; User hanya melihat riwayat peminjamannya sendiri.
+- **`POST /api/loans`**: Mengajukan peminjaman buku (`book_id`). Validasi keanggotaan aktif, batas maksimal 3 peminjaman aktif, larangan meminjam buku yang sama secara bersamaan, serta pengecekan dan pengurangan `available_stock` buku secara atomik (`DB::transaction`).
+- **`GET /api/loans/{loan}`**: Melihat detail peminjaman (User hanya dapat mengakses miliknya sendiri; akses milik user lain ditolak `403 Forbidden`).
+- **`POST /api/loans/{loan}/return`** (atau `PATCH /api/loans/{loan}/return`): Mengembalikan buku yang sedang dipinjam, menyimpan `return_date`, memperbarui `status` menjadi `returned`, mengembalikan `available_stock`, mencegah pengembalian ganda (`422`), dan menghitung keterlambatan (`meta.is_overdue` dan `meta.overdue_days`).
+
+### 3. Testing API (`tests/Feature/LoanAndDashboardTest.php`)
+Menjalankan seluruh pengujian (Auth, CRUD & Storage, Dashboard, Peminjaman & Pengembalian):
+```bash
+php artisan test
+```
+Untuk menjalankan khusus pengujian Dashboard, Peminjaman, dan Pengembalian:
+```bash
+php artisan test tests/Feature/LoanAndDashboardTest.php
+```
+
+### 4. Daftar Screenshot yang Perlu Diambil untuk Laporan
+1. **Authentication JWT**: Request & response `POST /api/auth/register`, `POST /api/auth/login` (token JWT), `GET /api/auth/profile`, dan `POST /api/auth/logout`.
+2. **Dashboard**: Response `GET /api/dashboard` sebagai **Admin** dan sebagai **User**.
+3. **CRUD Buku & Upload Cover**: Request `POST /api/books` dengan file `cover_image` dan tampilan cover melalui `storage:link`.
+4. **Peminjaman Buku**: Request `POST /api/loans` dan bukti `available_stock` buku berkurang.
+5. **Pengembalian Buku**: Request `POST /api/loans/{id}/return` (normal & terlambat/overdue) dan bukti `available_stock` buku bertambah kembali.
+6. **Otorisasi & Proteksi**: Response `401 Unauthorized` tanpa token dan `403 Forbidden` saat user mengakses data peminjaman user lain.
+7. **Hasil Testing**: Output terminal `php artisan test` yang menunjukkan seluruh test case `PASS`.

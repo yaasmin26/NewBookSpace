@@ -1,8 +1,10 @@
 <?php
 
+use App\Http\Controllers\Api\LoanController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\BookController;
 use App\Http\Controllers\Api\CategoryController;
+use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\MemberController;
 use App\Http\Controllers\Api\RoleAccessController;
 use Illuminate\Support\Facades\Route;
@@ -49,4 +51,16 @@ Route::middleware(['auth:api', 'role:admin'])->group(function () {
 
     Route::apiResource('members', MemberController::class);
     Route::patch('/members/{member}/status', [MemberController::class, 'updateStatus']);
+});
+
+// Dashboard & Peminjaman & Pengembalian (Anggota 3)
+Route::middleware(['auth:api', 'role:user,admin'])->group(function () {
+    Route::get('/dashboard', [DashboardController::class, 'index']);
+});
+
+Route::middleware(['auth:api', 'role:user,admin'])->prefix('loans')->group(function () {
+    Route::get('/', [LoanController::class, 'index']);
+    Route::post('/', [LoanController::class, 'store']);
+    Route::get('/{loan}', [LoanController::class, 'show']);
+    Route::match(['post', 'patch'], '/{loan}/return', [LoanController::class, 'returnBook']);
 });
