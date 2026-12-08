@@ -18,6 +18,7 @@ class Book extends Model
         'publisher',
         'publication_year',
         'isbn',
+        'description',
         'cover_image',
         'total_stock',
         'available_stock',
