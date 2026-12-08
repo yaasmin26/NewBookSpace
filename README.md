@@ -218,3 +218,26 @@ php artisan test tests/Feature/LoanAndDashboardTest.php
 5. **Pengembalian Buku**: Request `POST /api/loans/{id}/return` (normal & terlambat/overdue) dan bukti `available_stock` buku bertambah kembali.
 6. **Otorisasi & Proteksi**: Response `401 Unauthorized` tanpa token dan `403 Forbidden` saat user mengakses data peminjaman user lain.
 7. **Hasil Testing**: Output terminal `php artisan test` yang menunjukkan seluruh test case `PASS`.
+
+### 5. Bukti Pengujian Postman (Dashboard, Peminjaman & Pengembalian)
+
+1. **Register User (`POST /api/auth/register` — 201 Created)**
+   ![Register User](docs/screenshots/27-register-201.jpg)
+
+2. **Login & Mendapatkan JWT Token (`POST /api/auth/login` — 200 OK)**
+   ![Login User](docs/screenshots/28-login-200.jpg)
+
+3. **Dashboard User (`GET /api/dashboard` — 200 OK)**
+   ![Dashboard User](docs/screenshots/29-dashboard-user-200.jpg)
+
+4. **Daftar Peminjaman (`GET /api/loans` — 200 OK)**
+   ![Daftar Peminjaman](docs/screenshots/30-loans-list-200.jpg)
+
+5. **Ajukan Peminjaman Buku (`POST /api/loans` — 201 Created)**
+   ![Ajukan Peminjaman](docs/screenshots/31-loans-create-201.jpg)
+
+6. **Detail Peminjaman (`GET /api/loans/1` — 200 OK)**
+   ![Detail Peminjaman](docs/screenshots/32-loans-detail-200.jpg)
+
+7. **Pengembalian Buku (`PATCH /api/loans/1/return` — 200 OK)**
+   ![Pengembalian Buku](docs/screenshots/33-loans-return-200.jpg)
